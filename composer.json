@@ -1,0 +1,14 @@
+{
+    "name": "nanovisionpl/signed-cache",
+    "description": "Framework-independent signed cache-marker cookies for PHP.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nanovision\\SignedCache\\": "src/"
+        }
+    }
+}
