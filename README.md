@@ -6,23 +6,9 @@ Requires PHP 8.0 or later within PHP 8.x.
 
 ## Installation
 
-Add the GitHub repository to your project's `composer.json`:
-
-```json
-{
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "https://github.com/NANOVISIONPL/signed-cache"
-    }
-  ]
-}
-```
-
-Then run:
-
 ```sh
-composer require nanovisionpl/signed-cache:^1.0
+composer config repositories.signed-cache git https://github.com/NANOVISIONPL/signed-cache.git
+composer require nanovisionpl/signed-cache:dev-main
 ```
 
 ## Usage
@@ -43,3 +29,7 @@ if (!SignedCache::check('dashboard-summary', 600)) {
 ```
 
 Call `add()` before response headers are sent to issue the cookie for the current host. The method also returns the cookie descriptors, which can be used to set cookies through an application's response API. Use `name()` to resolve the cookie name for the current host and `forget()` to expire SignedCache cookies on that host.
+
+## Laravel facade
+
+Use `Nanovision\SignedCache\Laravel\Facades\SignedCache` after Laravel starts.
