@@ -206,7 +206,9 @@ final class SignedCache
 
     private static function applicationKey(): ?string
     {
-        $key = getenv('APP_KEY');
+        $key = PHP_SAPI === 'apache2handler' && PHP_ZTS
+            ? ($_ENV['APP_KEY'] ?? getenv('APP_KEY'))
+            : getenv('APP_KEY');
         if ($key === false) {
             $key = $_ENV['APP_KEY'] ?? null;
         }
